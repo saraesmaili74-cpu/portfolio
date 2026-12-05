@@ -67,7 +67,7 @@
     "How do you approach a new project?": "یک پروژه‌ی جدید را چطور شروع می‌کنید؟",
     "I start by clarifying the business goal, user needs, existing constraints, and the problem worth solving. Then I make it tangible with wireframes, reusable components, responsive UI, and prototypes to test and refine the experience.": "ابتدا هدف کسب‌وکار، نیاز کاربران، محدودیت‌های موجود و مسئله‌ای را که ارزش حل کردن دارد روشن می‌کنم. سپس با وایرفریم، کامپوننت‌های قابل‌استفاده‌ی مجدد، رابط ریسپانسیو و پروتوتایپ، ایده را ملموس می‌کنم تا تجربه آزموده و بهتر شود.",
     "Which tools do you use?": "از چه ابزارهایی استفاده می‌کنید؟",
-    "Figma for design and prototyping, Framer for responsive websites, Notion for documentation, and AI tools like Claude and Codex as part of a practical, AI-assisted workflow.": "فیگما برای طراحی و پروتوتایپ، فریمر برای وب‌سایت‌های ریسپانسیو، نوشن برای مستندسازی، و ابزارهای هوش مصنوعی مانند Claude و Codex به‌عنوان بخشی از یک روند کاری عملی.",
+    "Figma for design and prototyping, Framer for responsive websites, Notion for documentation, and AI tools like Claude and Codex as part of a practical, AI-assisted workflow.": "فیگما برای طراحی و پروتوتایپ، فریمر برای وب‌سایت‌های ریسپانسیو، نوشن برای مستندسازی، و ابزارهای هوش مصنوعی مانند کلود و کودکس به‌عنوان بخشی از یک روند کاری عملی.",
     "Can you design and publish a website in Framer?": "می‌توانید وب‌سایت را در فریمر طراحی و منتشر کنید؟",
     "Yes. I design responsive Framer websites and templates — from layout and visual direction to a published, live site.": "بله. وب‌سایت‌ها و قالب‌های ریسپانسیو فریمر را طراحی می‌کنم؛ از چیدمان و مسیر بصری تا سایتی منتشرشده و آنلاین.",
     "Do you work remotely?": "دورکاری می‌کنید؟",
@@ -78,26 +78,52 @@
   const originals = new WeakMap();
   const getLang = () => { const q = new URLSearchParams(location.search).get("lang"); if (q === "fa" || q === "en") { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; } try { return localStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
 
-  const translateTree = (lang) => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement?.closest("script, style, svg, .lang-switch") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  // Full-site Persian strings live in fa.js (window.SITE_FA); merge them in.
+  Object.assign(faDict, window.SITE_FA || {});
+  const normalize = (text) => text.trim().replace(/\s+/g, " ");
+  let currentLang = "en";
+
+  const translateTree = (lang, rootNode = document.body) => {
+    const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement?.closest("script, style, .lang-switch") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!originals.has(node)) {
-        const key = node.nodeValue.trim().replace(/\s+/g, " ");
-        if (!faDict[key]) continue;
+        if (!faDict[normalize(node.nodeValue)]) continue;
         originals.set(node, node.nodeValue);
       }
       const orig = originals.get(node);
-      node.nodeValue = lang === "fa" ? orig.replace(orig.trim(), faDict[orig.trim().replace(/\s+/g, " ")]) : orig;
+      const next = lang === "fa" ? orig.replace(orig.trim(), () => faDict[normalize(orig)]) : orig;
+      if (node.nodeValue !== next) node.nodeValue = next;
     }
   };
 
+  const originalTitle = document.title;
+  const translateTitle = (lang) => {
+    if (lang !== "fa") { document.title = originalTitle; return; }
+    document.title = originalTitle.split(" — ").map((part) => faDict[part] || part).join(" — ");
+  };
+
+  // Content added later (viewers, dialogs, filters) gets translated too.
+  const observer = new MutationObserver((mutations) => {
+    if (currentLang !== "fa") return;
+    for (const m of mutations) {
+      m.addedNodes.forEach((n) => {
+        if (n.nodeType === 1) translateTree("fa", n);
+        else if (n.nodeType === 3 && n.parentNode) translateTree("fa", n.parentNode);
+      });
+    }
+  });
+
   const applyLang = (lang) => {
     const root = document.documentElement;
+    currentLang = lang;
     root.lang = lang;
     root.dir = lang === "fa" ? "rtl" : "ltr";
     translateTree(lang);
+    translateTitle(lang);
+    observer.disconnect();
+    if (lang === "fa") observer.observe(document.body, { childList: true, subtree: true });
     document.querySelectorAll(".lang-switch button").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });

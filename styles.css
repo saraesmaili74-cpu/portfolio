@@ -6000,15 +6000,11 @@ html[lang="fa"] { --font-sans: Vazirmatn, Tahoma, sans-serif; }
 html[lang="fa"] body,
 html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3, html[lang="fa"] h4,
 html[lang="fa"] p, html[lang="fa"] a, html[lang="fa"] button, html[lang="fa"] span, html[lang="fa"] em, html[lang="fa"] body * { font-family: Vazirmatn, Tahoma, sans-serif; letter-spacing: 0 !important; }
-html[lang="fa"] .wordmark, html[lang="fa"] .wordmark span { font-family: Inter, "Segoe UI", sans-serif; letter-spacing: -.035em !important; }
 .lang-switch button[lang="fa"] { letter-spacing: 0 !important; }
 /* RTL: keep wide decorative/marquee rows from causing sideways scroll */
 html[dir="rtl"], html[dir="rtl"] body { overflow-x: clip; }
-html[dir="rtl"] .wordmark { direction: ltr; }
 /* RTL: footer CTA full-bleed + hand-drawn note mirrored toward the buttons */
 html[dir="rtl"] .footer-cta { margin-left: 0; margin-right: calc(-1 * var(--page-gutter)); }
-html[dir="rtl"] .footer-spin-badge svg, html[dir="rtl"] .footer-spin-badge text { direction: ltr; }
-html[dir="rtl"] .footer-spin-badge text, html[dir="rtl"] .footer-spin-badge textPath { font-family: Inter, "Segoe UI", sans-serif; }
 html[dir="rtl"] .footer-cta-note { margin-left: 0; margin-right: 28px; text-align: right; transform: rotate(7deg); font-style: normal; }
 html[dir="rtl"] .footer-cta-note svg { left: auto; right: -34px; transform: scaleX(-1) rotate(6deg); }
 
@@ -6037,3 +6033,4 @@ html[dir="rtl"] .footer-cta-note svg { left: auto; right: -34px; transform: scal
 }
 /* RTL: designer name fully to the right edge of the nav bar */
 html[dir="rtl"] .site-header .wordmark { justify-self: right; margin-left: auto; text-align: right; }
+html[lang="fa"] .footer-spin-badge text { font-family: Vazirmatn, Tahoma, sans-serif; letter-spacing: 0; }
