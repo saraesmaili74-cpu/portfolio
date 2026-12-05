@@ -824,34 +824,5 @@
     });
   });
 
-  /* ---------- Trailing square cursor ---------- */
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (finePointer && !reduceMotion) {
-    const dot = document.createElement("div");
-    dot.className = "cursor-square";
-    dot.setAttribute("aria-hidden", "true");
-    document.body.append(dot);
-    let tx = -100, ty = -100, x = -100, y = -100, raf = 0;
-    const loop = () => {
-      x += (tx - x) * 0.16;
-      y += (ty - y) * 0.16;
-      dot.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(loop) : 0;
-    };
-    const interactive = "a, button, [role='button'], input, select, textarea, label, summary, [tabindex]:not([tabindex='-1'])";
-    document.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      tx = e.clientX + 14;
-      ty = e.clientY + 14;
-      if (!dot.classList.contains("is-visible")) { x = tx; y = ty; dot.classList.add("is-visible"); }
-      dot.classList.toggle("is-hover", !!(e.target.closest && e.target.closest(interactive)));
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-    document.addEventListener("pointerdown", () => dot.classList.add("is-down"));
-    document.addEventListener("pointerup", () => dot.classList.remove("is-down"));
-    document.documentElement.addEventListener("mouseleave", () => dot.classList.remove("is-visible"));
-  }
-
   applyLang(getLang());
 })();

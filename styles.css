@@ -6035,10 +6035,3 @@ html[dir="rtl"] .footer-cta-note svg { left: auto; right: -34px; transform: scal
 @media (prefers-reduced-motion: reduce) {
   .faq-answer, .faq-answer-inner, .faq-chevron { transition: none !important; }
 }
-
-/* ---------- Trailing square cursor ---------- */
-.cursor-square { position: fixed; top: 0; left: 0; z-index: 9999; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 2px; background: #111; pointer-events: none; opacity: 0; will-change: transform; transition: width .35s cubic-bezier(.22,1,.36,1), height .35s cubic-bezier(.22,1,.36,1), margin .35s cubic-bezier(.22,1,.36,1), background-color .3s ease, opacity .3s ease; }
-.cursor-square.is-visible { opacity: 1; }
-.cursor-square.is-hover { width: 30px; height: 30px; margin: -15px 0 0 -15px; background: rgba(205, 205, 205, .75); }
-.cursor-square.is-down { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-square { display: none; } }
