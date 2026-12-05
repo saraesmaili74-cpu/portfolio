@@ -60,9 +60,23 @@
     "Projects without a published year stay at the end.": "پروژه‌های بدون سال انتشار در انتها نمایش داده می‌شوند.",
     "Discover my remarkable impressive projects with innovative ideas. See for yourself exactly why I stand out different.": "پروژه‌هایم را که بر پایه‌ی ایده‌های نوآورانه شکل گرفته‌اند ببینید و خودتان قضاوت کنید که چه چیزی کارم را متمایز می‌کند.",
     "← Back to case studies": "→ بازگشت به کیس‌استادی‌ها", "Back to case studies": "بازگشت به کیس‌استادی‌ها",
+    "FAQ": "پرسش‌ها",
+    "FAQs": "پرسش‌های متداول",
+    "What kind of work do you do?": "چه کارهایی انجام می‌دهید؟",
+    "Product design end to end: research, information architecture, user flows, interaction design, UI, design systems, and interactive prototypes. I also design responsive websites and templates in Framer.": "طراحی محصول از ابتدا تا انتها: پژوهش، معماری اطلاعات، جریان کاربر، طراحی تعامل، رابط کاربری، سیستم‌های طراحی و پروتوتایپ تعاملی. همچنین وب‌سایت‌ها و قالب‌های ریسپانسیو را در فریمر طراحی می‌کنم.",
+    "How do you approach a new project?": "یک پروژه‌ی جدید را چطور شروع می‌کنید؟",
+    "I start by clarifying the business goal, user needs, existing constraints, and the problem worth solving. Then I make it tangible with wireframes, reusable components, responsive UI, and prototypes to test and refine the experience.": "ابتدا هدف کسب‌وکار، نیاز کاربران، محدودیت‌های موجود و مسئله‌ای را که ارزش حل کردن دارد روشن می‌کنم. سپس با وایرفریم، کامپوننت‌های قابل‌استفاده‌ی مجدد، رابط ریسپانسیو و پروتوتایپ، ایده را ملموس می‌کنم تا تجربه آزموده و بهتر شود.",
+    "Which tools do you use?": "از چه ابزارهایی استفاده می‌کنید؟",
+    "Figma for design and prototyping, Framer for responsive websites, Notion for documentation, and AI tools like Claude and Codex as part of a practical, AI-assisted workflow.": "فیگما برای طراحی و پروتوتایپ، فریمر برای وب‌سایت‌های ریسپانسیو، نوشن برای مستندسازی، و ابزارهای هوش مصنوعی مانند Claude و Codex به‌عنوان بخشی از یک روند کاری عملی.",
+    "Can you design and publish a website in Framer?": "می‌توانید وب‌سایت را در فریمر طراحی و منتشر کنید؟",
+    "Yes. I design responsive Framer websites and templates — from layout and visual direction to a published, live site.": "بله. وب‌سایت‌ها و قالب‌های ریسپانسیو فریمر را طراحی می‌کنم؛ از چیدمان و مسیر بصری تا سایتی منتشرشده و آنلاین.",
+    "Do you work remotely?": "دورکاری می‌کنید؟",
+    "Yes. I work remotely from Iran and am open to thoughtful product collaborations.": "بله. از ایران به‌صورت دورکاری کار می‌کنم و آماده‌ی همکاری در پروژه‌های محصول‌محور هستم.",
+    "How can we start working together?": "چطور می‌توانیم همکاری را شروع کنیم؟",
+    "Send me an email or reach out through the contact page with a short note about your product and what you need. I’ll get back to you to talk it through.": "یک ایمیل بفرستید یا از طریق صفحه‌ی تماس، توضیح کوتاهی درباره‌ی محصول و نیازتان بنویسید. با شما تماس می‌گیرم تا درباره‌اش صحبت کنیم.",
   };
   const originals = new WeakMap();
-  const getLang = () => { try { return localStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
+  const getLang = () => { const q = new URLSearchParams(location.search).get("lang"); if (q === "fa" || q === "en") { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; } try { return localStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
 
   const translateTree = (lang) => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -793,6 +807,51 @@
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   window.addEventListener("scroll", updateVisibility, { passive: true });
   updateVisibility();
+
+  /* ---------- Soft accordion (FAQ) ---------- */
+  document.querySelectorAll("[data-accordion]").forEach((list) => {
+    const items = [...list.querySelectorAll(".faq-item")];
+    const setOpen = (item, open) => {
+      item.classList.toggle("is-open", open);
+      item.querySelector(".faq-question")?.setAttribute("aria-expanded", String(open));
+    };
+    items.forEach((item) => {
+      item.querySelector(".faq-question")?.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        items.forEach((other) => { if (other !== item) setOpen(other, false); });
+        setOpen(item, willOpen);
+      });
+    });
+  });
+
+  /* ---------- Trailing square cursor ---------- */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reduceMotion) {
+    const dot = document.createElement("div");
+    dot.className = "cursor-square";
+    dot.setAttribute("aria-hidden", "true");
+    document.body.append(dot);
+    let tx = -100, ty = -100, x = -100, y = -100, raf = 0;
+    const loop = () => {
+      x += (tx - x) * 0.16;
+      y += (ty - y) * 0.16;
+      dot.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(loop) : 0;
+    };
+    const interactive = "a, button, [role='button'], input, select, textarea, label, summary, [tabindex]:not([tabindex='-1'])";
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX + 14;
+      ty = e.clientY + 14;
+      if (!dot.classList.contains("is-visible")) { x = tx; y = ty; dot.classList.add("is-visible"); }
+      dot.classList.toggle("is-hover", !!(e.target.closest && e.target.closest(interactive)));
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener("pointerdown", () => dot.classList.add("is-down"));
+    document.addEventListener("pointerup", () => dot.classList.remove("is-down"));
+    document.documentElement.addEventListener("mouseleave", () => dot.classList.remove("is-visible"));
+  }
 
   applyLang(getLang());
 })();
