@@ -6035,3 +6035,5 @@ html[dir="rtl"] .footer-cta-note svg { left: auto; right: -34px; transform: scal
 @media (prefers-reduced-motion: reduce) {
   .faq-answer, .faq-answer-inner, .faq-chevron { transition: none !important; }
 }
+/* RTL: designer name fully to the right edge of the nav bar */
+html[dir="rtl"] .site-header .wordmark { justify-self: right; margin-left: auto; text-align: right; }
