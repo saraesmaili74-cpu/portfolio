@@ -83,13 +83,6 @@
     const root = document.documentElement;
     root.lang = lang;
     root.dir = lang === "fa" ? "rtl" : "ltr";
-    if (lang === "fa" && !document.getElementById("font-vazirmatn")) {
-      const link = document.createElement("link");
-      link.id = "font-vazirmatn";
-      link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap";
-      document.head.append(link);
-    }
     translateTree(lang);
     document.querySelectorAll(".lang-switch button").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
