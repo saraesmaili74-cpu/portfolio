@@ -17,6 +17,100 @@
     if (!footer.querySelector(".footer-top")) footer.innerHTML = footerMarkup;
   });
 
+  /* ---------- Language switch (EN / FA) ---------- */
+  const LANG_KEY = "site-lang";
+  const faDict = {
+    "Home": "خانه", "Works": "نمونه‌کارها", "Contact": "تماس", "About": "درباره من",
+    "Case Studies": "کیس‌استادی‌ها", "Visual Archive": "آرشیو بصری",
+    "Menu": "منو", "Resume": "رزومه", "Contact me": "تماس با من", "LinkedIn": "لینکدین",
+    "Dribbble": "دریبل", "Iran": "ایران",
+    "Let’s talk about": "بیایید درباره‌ی", "your project.": "پروژه‌تان صحبت کنیم.",
+    "Got a project in mind? Let’s create something great.": "پروژه‌ای در ذهن دارید؟ بیایید چیزی عالی بسازیم.",
+    "We can transform that idea into real product.": "می‌توانیم آن ایده را به محصولی واقعی تبدیل کنیم.",
+    "Get in Touch": "در تماس باشیم", "View My Works": "دیدن نمونه‌کارها",
+    "and make it": "و با هم", "real together": "واقعی‌اش کنیم",
+    "Hi, I’m Sara,": "سلام، من سارا هستم،", "a Creative Product Designer": "یک طراح محصول خلاق",
+    "crafting": "که می‌سازم", "design solutions": "راه‌حل‌های طراحی", "and visual stories.": "و روایت‌های بصری.",
+    "View projects": "دیدن پروژه‌ها", "Download resume": "دانلود رزومه", "Explore work": "دیدن کارها",
+    "Read case study": "خواندن کیس‌استادی", "Case study": "کیس‌استادی", "Template": "قالب",
+    "ABOUT ME": "درباره من", "About Sara Esmaeili": "درباره سارا اسماعیلی",
+    "EXPERIENCE": "تجربه کاری", "EDUCATION": "تحصیلات", "MY CAPABILITIES": "توانمندی‌های من",
+    "Product Design": "طراحی محصول", "Interaction Design": "طراحی تعامل", "Design Systems": "دیزاین سیستم",
+    "Qualitative Research": "پژوهش کیفی", "Documentation": "مستندسازی",
+    "Figma &amp; Prototyping": "فیگما و پروتوتایپ", "Figma & Prototyping": "فیگما و پروتوتایپ",
+    "Framer & Responsive Web": "فریمر و وب ریسپانسیو", "Motion + Interaction": "موشن و تعامل",
+    "AI-assisted Exploration": "کاوش با کمک هوش مصنوعی",
+    "How I turn a product idea into a clear experience.": "چطور یک ایده‌ی محصول را به تجربه‌ای روشن تبدیل می‌کنم.",
+    "Frame the product": "تعریف محصول", "Make it tangible": "ملموس کردن",
+    "Clarify the business goal, user needs, existing constraints, and the problem worth solving.": "روشن کردن هدف کسب‌وکار، نیاز کاربران، محدودیت‌ها و مسئله‌ای که ارزش حل کردن دارد.",
+    "Create wireframes, reusable components, responsive UI, and prototypes to test and refine the experience.": "ساخت وایرفریم، کامپوننت‌های قابل‌استفاده‌ی مجدد، رابط ریسپانسیو و پروتوتایپ برای آزمودن و بهبود تجربه.",
+    "I’m an independent product designer who turns complex services into clear, useful experiences for the people who rely on them.": "من طراح محصول مستقلی هستم که سرویس‌های پیچیده را به تجربه‌هایی روشن و کاربردی برای کاربرانشان تبدیل می‌کنم.",
+    "My practice combines research, systems thinking, visual craft, and a practical AI-assisted workflow.": "کار من ترکیبی از پژوهش، تفکر سیستمی، مهارت بصری و روند کاری عملی با کمک هوش مصنوعی است.",
+    "Good product design respects people’s time, context, and uncertainty. I make the next decision easier to understand.": "طراحی محصول خوب به زمان، شرایط و تردیدهای آدم‌ها احترام می‌گذارد. من تصمیم بعدی را قابل‌فهم‌تر می‌کنم.",
+    "A timeline of product, research, and visual work.": "مروری زمانی بر کارهای محصول، پژوهش و بصری.",
+    "My role": "نقش من", "Contribution": "سهم من", "KEY INSIGHTS": "یافته‌های کلیدی", "RESEARCH": "پژوهش",
+    "REFLECTION": "جمع‌بندی", "DESIGN DIRECTION": "مسیر طراحی",
+    "Let’s connect": "در ارتباط باشیم", "Let’s get in touch": "بیایید در تماس باشیم",
+    "Feel free to reach out for collaborations, product inquiries, or just to say hello.": "برای همکاری، سؤال درباره‌ی محصول یا حتی یک سلام ساده، خوشحال می‌شوم پیام بدهید.",
+    "E-mail": "ایمیل", "Address": "آدرس", "Availability": "وضعیت همکاری",
+    "Open to thoughtful product collaborations": "آماده‌ی همکاری در پروژه‌های محصول",
+    "Working remotely · Iran": "دورکاری · ایران",
+    "My selected works": "نمونه‌کارهای منتخب من", "Selected works": "نمونه‌کارهای منتخب",
+    "Newest first": "جدیدترین", "Oldest first": "قدیمی‌ترین",
+    "Projects without a published year stay at the end.": "پروژه‌های بدون سال انتشار در انتها نمایش داده می‌شوند.",
+    "Discover my remarkable impressive projects with innovative ideas. See for yourself exactly why I stand out different.": "پروژه‌های من با ایده‌های نوآورانه را ببینید و خودتان قضاوت کنید چه چیزی کارم را متمایز می‌کند.",
+    "← Back to case studies": "→ بازگشت به کیس‌استادی‌ها", "Back to case studies": "بازگشت به کیس‌استادی‌ها",
+  };
+  const originals = new WeakMap();
+  const getLang = () => { try { return localStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
+
+  const translateTree = (lang) => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement?.closest("script, style, svg, .lang-switch") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!originals.has(node)) {
+        const key = node.nodeValue.trim().replace(/\s+/g, " ");
+        if (!faDict[key]) continue;
+        originals.set(node, node.nodeValue);
+      }
+      const orig = originals.get(node);
+      node.nodeValue = lang === "fa" ? orig.replace(orig.trim(), faDict[orig.trim().replace(/\s+/g, " ")]) : orig;
+    }
+  };
+
+  const applyLang = (lang) => {
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = lang === "fa" ? "rtl" : "ltr";
+    if (lang === "fa" && !document.getElementById("font-vazirmatn")) {
+      const link = document.createElement("link");
+      link.id = "font-vazirmatn";
+      link.rel = "stylesheet";
+      link.href = "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap";
+      document.head.append(link);
+    }
+    translateTree(lang);
+    document.querySelectorAll(".lang-switch button").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+    });
+  };
+
+  function createLangSwitch() {
+    const wrap = document.createElement("div");
+    wrap.className = "lang-switch";
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "Language / زبان");
+    wrap.innerHTML = '<button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fa" lang="fa">فا</button>';
+    wrap.addEventListener("click", (event) => {
+      const btn = event.target.closest("button[data-lang]");
+      if (!btn) return;
+      try { localStorage.setItem(LANG_KEY, btn.dataset.lang); } catch {}
+      applyLang(btn.dataset.lang);
+    });
+    return wrap;
+  }
+
   const header = document.querySelector(".site-header");
   const primaryNav = header?.querySelector(":scope > nav");
   const headerActions = header?.querySelector(":scope > .header-actions");
@@ -46,6 +140,7 @@
     const isHome = document.body.classList.contains("home") && !isContact;
     const isWorks = document.body.classList.contains("works-page");
     primaryNav.innerHTML = `<a href="${isHome ? "#top" : "index.html#top"}"${isHome ? ' aria-current="page"' : ""}>Home</a><a href="work.html"${isWorks ? ' aria-current="page"' : ""}>Works</a><a href="contact.html"${isContact ? ' aria-current="page"' : ""}>Contact</a>`;
+    primaryNav.append(createLangSwitch());
   }
 
   if (header && primaryNav && !header.querySelector(".mobile-menu-toggle")) {
@@ -72,6 +167,7 @@
       mobileLink.classList.add("mobile-nav-action");
       mobileNav.append(mobileLink);
     });
+    mobileNav.append(createLangSwitch());
     const setMenu = (open) => {
       mobileNav.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
@@ -704,4 +800,6 @@
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   window.addEventListener("scroll", updateVisibility, { passive: true });
   updateVisibility();
+
+  applyLang(getLang());
 })();
