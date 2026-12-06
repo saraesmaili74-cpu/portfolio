@@ -8,10 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=fa-10" />
-    <script src="fa.js?v=fa-6" defer></script>
-    <script src="site.js?v=fa-10" defer></script>
-    <script src="works-filters.js?v=home-works-1" defer></script>
+    <link rel="stylesheet" href="styles.css?v=fa-11" />
+    <script src="fa.js?v=fa-7" defer></script>
+    <script src="site.js?v=fa-11" defer></script>
+    <script src="works-filters.js?v=visual-1" defer></script>
   </head>
   <body class="works-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
             <div class="works-tabs" role="tablist" aria-label="Work type">
             <button id="works-tab-case-study" type="button" class="works-tab is-active" role="tab" aria-selected="true" aria-controls="works-collection" data-filter="case-study">Case study</button>
             <button id="works-tab-template" type="button" class="works-tab" role="tab" aria-selected="false" aria-controls="works-collection" tabindex="-1" data-filter="template">Template</button>
+            <button id="works-tab-visual-concept" type="button" class="works-tab" role="tab" aria-selected="false" aria-controls="works-collection" tabindex="-1" data-filter="visual-concept">Visual concepts</button>
             </div>
           </div>
         </div>
@@ -96,6 +97,18 @@
             <div class="works-card-body"><h2><a href="https://mehrabani.ir/mehrabani/kindness" target="_blank" rel="noreferrer">Mehrabani Landing Page</a></h2><p class="works-card-caption">Case study · PRODUCT · 01</p></div>
           </article>
           <article class="works-card works-card-empty" data-work-category="case-study" aria-hidden="true"></article>
+            <article class="works-card visual-concept-card" data-work-category="visual-concept" data-shape="portrait" hidden>
+              <div class="visual-concept-media"><video data-visual-loop muted loop playsinline preload="none" poster="assets/visual-404-poster.webp" width="1080" height="1350" aria-label="404 Page — motion concept"><source src="assets/visual-404.mp4" type="video/mp4" /></video></div>
+              <div class="works-card-body"><h2>404 Page</h2><p class="works-card-caption">Visual concept · Motion UI</p></div>
+            </article>
+            <article class="works-card visual-concept-card" data-work-category="visual-concept" data-shape="portrait" hidden>
+              <div class="visual-concept-media"><video data-visual-loop muted loop playsinline preload="none" poster="assets/visual-reset-password-poster.webp" width="1080" height="1350" aria-label="Password Reset — motion concept"><source src="assets/visual-reset-password.mp4" type="video/mp4" /></video></div>
+              <div class="works-card-body"><h2>Password Reset</h2><p class="works-card-caption">Visual concept · Motion UI</p></div>
+            </article>
+            <article class="works-card visual-concept-card" data-work-category="visual-concept" data-shape="landscape" hidden>
+              <div class="visual-concept-media"><video data-visual-loop muted loop playsinline preload="none" poster="assets/visual-smart-home-poster.webp" width="1920" height="1080" aria-label="Smart Home Controls — motion concept"><source src="assets/visual-smart-home.mp4" type="video/mp4" /></video></div>
+              <div class="works-card-body"><h2>Smart Home Controls</h2><p class="works-card-caption">Visual concept · Motion UI</p></div>
+            </article>
         </div>
       </section>
     </main>

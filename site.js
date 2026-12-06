@@ -173,7 +173,7 @@
   if (primaryNav) {
     const isContact = document.body.classList.contains("contact-page-page");
     const isHome = document.body.classList.contains("home") && !isContact;
-    primaryNav.innerHTML = `<a href="${isHome ? "#top" : "index.html#top"}"${isHome ? ' aria-current="page"' : ""}>Home</a><a href="contact.html"${isContact ? ' aria-current="page"' : ""}>Contact</a>`;
+    primaryNav.innerHTML = `<a href="${isHome ? "#top" : "index.html#top"}"${isHome ? ' aria-current="page"' : ""}>Home</a><a href="${isHome ? "#works" : "index.html#works"}">Works</a><a href="contact.html"${isContact ? ' aria-current="page"' : ""}>Contact</a>`;
   }
 
   // Language switch sits right next to the designer's name (wordmark).

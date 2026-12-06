@@ -9,6 +9,34 @@
 
   const isWorksPage = document.body.classList.contains("works-page");
 
+  const visualVideos = Array.from(document.querySelectorAll("[data-visual-loop]"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const onScreen = new WeakSet();
+  const syncVisualVideos = () => {
+    visualVideos.forEach((video) => {
+      const card = video.closest(".works-card");
+      const shouldPlay = card && !card.hidden && onScreen.has(video) && !document.hidden && !reduceMotion.matches;
+      if (shouldPlay) {
+        if (video.preload === "none") video.preload = "auto";
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  };
+  if (visualVideos.length) {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => (isIntersecting ? onScreen.add(target) : onScreen.delete(target)));
+        syncVisualVideos();
+      }, { threshold: 0.15 });
+      visualVideos.forEach((v) => io.observe(v));
+    } else {
+      visualVideos.forEach((v) => onScreen.add(v));
+    }
+    document.addEventListener("visibilitychange", syncVisualVideos);
+  }
+
   const originalOrder = new Map(cards.map((card, index) => [card, index]));
 
   const sortCards = () => {
@@ -25,12 +53,14 @@
     });
     const templates = cards.filter((card) => card.dataset.workCategory === "template");
     const placeholders = cards.filter((card) => card.classList.contains("works-card-empty"));
-    grid.append(...caseStudies, ...templates, ...placeholders);
+    const visuals = cards.filter((card) => card.dataset.workCategory === "visual-concept");
+    grid.append(...caseStudies, ...templates, ...visuals, ...placeholders);
   };
 
   const labels = {
     "case-study": "case studies",
-    template: "templates"
+    template: "templates",
+    "visual-concept": "visual concepts"
   };
 
   const applyFilter = (filter, updateHash = true) => {
@@ -45,6 +75,8 @@
       card.hidden = card.dataset.workCategory !== selected;
     });
     if (sortBar) sortBar.hidden = selected !== "case-study";
+    if (grid) grid.classList.toggle("is-visual-concepts", selected === "visual-concept");
+    syncVisualVideos();
     if (panel) panel.setAttribute("aria-labelledby", `works-tab-${selected}`);
     // Only the standalone works page keeps the tab in its URL.
     if (updateHash && isWorksPage) history.replaceState(null, "", `#${selected}`);

@@ -1,5 +1,10 @@
 /* Persian (FA) strings for the whole site, merged into site.js translations. */
 window.SITE_FA = {
+ "Visual concepts": "کانسپت‌های بصری",
+ "Visual concept · Motion UI": "کانسپت بصری · رابط کاربری متحرک",
+ "404 Page": "صفحه‌ی ۴۰۴",
+ "Password Reset": "بازیابی رمز عبور",
+ "Smart Home Controls": "کنترل خانه‌ی هوشمند",
  "Skip to content": "رفتن به محتوای اصلی",
  "SARA": "سارا",
  "ESMAEILI": "اسماعیلی",
