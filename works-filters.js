@@ -10,30 +10,31 @@
   const isWorksPage = document.body.classList.contains("works-page");
 
   const visualVideos = Array.from(document.querySelectorAll("[data-visual-loop]"));
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const onScreen = new WeakSet();
+  // Visual concept videos autoplay whenever their tab is open; they pause when
+  // another tab is chosen or the browser tab is hidden. Clicking a video
+  // pauses / resumes it, so visitors can always stop the motion.
+  const userPaused = new WeakSet();
   const syncVisualVideos = () => {
     visualVideos.forEach((video) => {
       const card = video.closest(".works-card");
-      const shouldPlay = card && !card.hidden && onScreen.has(video) && !document.hidden && !reduceMotion.matches;
+      const shouldPlay = card && !card.hidden && !document.hidden && !userPaused.has(video);
       if (shouldPlay) {
-        if (video.preload === "none") video.preload = "auto";
-        video.play().catch(() => {});
+        video.muted = true;
+        if (video.preload !== "auto") video.preload = "auto";
+        const attempt = video.play();
+        if (attempt) attempt.catch(() => video.addEventListener("canplay", () => syncVisualVideos(), { once: true }));
       } else {
         video.pause();
       }
     });
   };
   if (visualVideos.length) {
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => (isIntersecting ? onScreen.add(target) : onScreen.delete(target)));
-        syncVisualVideos();
-      }, { threshold: 0.15 });
-      visualVideos.forEach((v) => io.observe(v));
-    } else {
-      visualVideos.forEach((v) => onScreen.add(v));
-    }
+    visualVideos.forEach((video) => {
+      video.addEventListener("click", () => {
+        if (video.paused) { userPaused.delete(video); syncVisualVideos(); }
+        else { userPaused.add(video); video.pause(); }
+      });
+    });
     document.addEventListener("visibilitychange", syncVisualVideos);
   }
 

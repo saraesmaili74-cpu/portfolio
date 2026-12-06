@@ -6212,3 +6212,5 @@ html[dir="rtl"] .skip-link { left: auto; right: 16px; }
   .visual-concept-card[data-shape="landscape"] { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .visual-concept-media video { transition: none; } }
+.visual-concept-card[data-shape="square"] .visual-concept-media { aspect-ratio: 1 / 1; }
+.visual-concept-media video { cursor: pointer; }
