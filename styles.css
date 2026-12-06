@@ -6190,6 +6190,10 @@ html[dir="rtl"] .footer-cta-note svg { left: auto; right: -34px; transform: scal
   .faq-answer, .faq-answer-inner, .faq-chevron { transition: none !important; }
 }
 /* RTL: designer name fully to the right edge of the nav bar */
-html[dir="rtl"] .site-header .wordmark { justify-self: right; margin-left: auto; text-align: right; }
+html[dir="rtl"] .site-header .brand-group { justify-self: right; }
 html[lang="fa"] .footer-spin-badge text { font-family: Vazirmatn, Tahoma, sans-serif; letter-spacing: 0; }
 html[dir="rtl"] .skip-link { left: auto; right: 16px; }
+/* Language switch next to the designer name */
+.site-header .brand-group { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-group .lang-switch { margin: 0; }
+@media (max-width: 420px) { .site-header .brand-group { gap: 8px; } .brand-group .lang-switch button { min-width: 30px; padding: 5px 7px; } }

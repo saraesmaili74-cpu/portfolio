@@ -175,7 +175,15 @@
     const isHome = document.body.classList.contains("home") && !isContact;
     const isWorks = document.body.classList.contains("works-page");
     primaryNav.innerHTML = `<a href="${isHome ? "#top" : "index.html#top"}"${isHome ? ' aria-current="page"' : ""}>Home</a><a href="work.html"${isWorks ? ' aria-current="page"' : ""}>Works</a><a href="contact.html"${isContact ? ' aria-current="page"' : ""}>Contact</a>`;
-    primaryNav.append(createLangSwitch());
+  }
+
+  // Language switch sits right next to the designer's name (wordmark).
+  const headerWordmark = header?.querySelector(":scope > .wordmark");
+  if (headerWordmark && !header.querySelector(".brand-group")) {
+    const brand = document.createElement("div");
+    brand.className = "brand-group";
+    headerWordmark.replaceWith(brand);
+    brand.append(headerWordmark, createLangSwitch());
   }
 
   if (header && primaryNav && !header.querySelector(".mobile-menu-toggle")) {
@@ -202,7 +210,6 @@
       mobileLink.classList.add("mobile-nav-action");
       mobileNav.append(mobileLink);
     });
-    mobileNav.append(createLangSwitch());
     const setMenu = (open) => {
       mobileNav.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
