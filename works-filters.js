@@ -7,6 +7,8 @@
   const dateSort = document.querySelector("#works-date-sort");
   if (!tabs.length || !cards.length) return;
 
+  const isWorksPage = document.body.classList.contains("works-page");
+
   const originalOrder = new Map(cards.map((card, index) => [card, index]));
 
   const sortCards = () => {
@@ -44,7 +46,8 @@
     });
     if (sortBar) sortBar.hidden = selected !== "case-study";
     if (panel) panel.setAttribute("aria-labelledby", `works-tab-${selected}`);
-    if (updateHash) history.replaceState(null, "", `work.html#${selected}`);
+    // Only the standalone works page keeps the tab in its URL.
+    if (updateHash && isWorksPage) history.replaceState(null, "", `#${selected}`);
   };
 
   tabs.forEach((tab, index) => {
@@ -62,7 +65,10 @@
     });
   });
   if (dateSort) dateSort.addEventListener("change", sortCards);
-  window.addEventListener("hashchange", () => applyFilter(window.location.hash.slice(1), false));
+  window.addEventListener("hashchange", () => {
+    const hash = window.location.hash.slice(1);
+    if (labels[hash]) applyFilter(hash, false);
+  });
   sortCards();
-  applyFilter(window.location.hash.slice(1), false);
+  applyFilter(isWorksPage ? window.location.hash.slice(1) : "case-study", false);
 })();

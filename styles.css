@@ -2723,7 +2723,7 @@ body.case-page { background: #e7ebf2; }
 .works-page .works-hero .page-back { grid-column: 1 / -1; width: fit-content; margin-bottom: 26px; }
 .works-page .works-hero .section-index { align-self: start; color: var(--primary-text); }
 .works-page .works-hero > div { max-width: 900px; }
-.works-page .works-hero h1 { max-width: 900px; margin: 0; font-size: clamp(52px, 7.2vw, 108px); line-height: .95; letter-spacing: -.08em; }
+.works-page .works-hero h1, .works-page .works-hero .works-heading { max-width: 900px; margin: 0; font-size: clamp(52px, 7.2vw, 108px); line-height: .95; letter-spacing: -.08em; }
 .works-page .works-hero p:last-child { max-width: 540px; margin: 28px 0 0; color: var(--muted); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; }
 .works-controls { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-top: clamp(30px, 4vw, 52px); padding-bottom: 26px; }
 .works-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -2754,7 +2754,7 @@ body.case-page { background: #e7ebf2; }
 @media (max-width: 760px) {
   .works-page .works-hero { min-height: 0; grid-template-columns: 1fr; gap: 18px; padding-top: 76px; padding-bottom: 58px; }
   .works-page .works-hero .page-back { margin-bottom: 24px; }
-  .works-page .works-hero h1 { font-size: clamp(48px, 13vw, 76px); }
+  .works-page .works-hero h1, .works-page .works-hero .works-heading { font-size: clamp(48px, 13vw, 76px); }
   .works-page .works-hero p:last-child { margin-top: 22px; font-size: 17px; }
   .works-controls { display: block; padding-top: 28px; }
   .works-filter-status { margin-top: 14px; }
@@ -4029,7 +4029,7 @@ body.works-page { background: #f9f8fb; }
   background: var(--mint);
 }
 .works-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
-.works-page .works-hero h1 {
+.works-page .works-hero h1, .works-page .works-hero .works-heading {
   margin: 0;
   font-size: clamp(32px, 3.1vw, 40px);
   font-weight: 500;
@@ -4384,7 +4384,7 @@ body.works-page { background: #f9f8fb; }
   max-width: 1120px;
   margin-inline: auto;
 }
-.works-page .works-profile h1 {
+.works-page .works-profile h1, .works-page .works-profile .works-heading {
   max-width: none;
   margin: 0;
   font-size: clamp(52px, 7vw, 92px);
@@ -5803,7 +5803,7 @@ body.works-page { background: #f9f8fb; }
 }
 
 /* Works: measured editorial type, chronological controls, and centered card actions. */
-.works-page .works-profile h1 { font-size: clamp(40px, 4.4vw, 55px); }
+.works-page .works-profile h1, .works-page .works-profile .works-heading { font-size: clamp(40px, 4.4vw, 55px); }
 .works-page .works-profile .works-intro { font-size: 17px; font-weight: 300; }
 .works-page .works-sort-bar {
   display: flex;

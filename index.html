@@ -14,9 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=fa-8" />
+    <link rel="stylesheet" href="styles.css?v=fa-9" />
+    <script src="works-filters.js?v=home-works-1" defer></script>
     <script src="fa.js?v=fa-6" defer></script>
-    <script src="site.js?v=fa-8" defer></script>
+    <script src="site.js?v=fa-9" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -278,6 +279,85 @@
         <p class="section-index">MY CAPABILITIES</p>
         <div class="capabilities-content"><h2 id="capabilities-title">The ways I help a product move forward.</h2><p>My practice combines research, systems thinking, visual craft, and a practical AI-assisted workflow.</p><ul class="capability-tags" aria-label="Capabilities"><li>Product Design</li><li>UX/UI Design</li><li>Interaction Design</li><li>User Flows &amp; IA</li><li>Qualitative Research</li><li>Figma &amp; Prototyping</li><li>Framer &amp; Responsive Web</li><li>AI-assisted Exploration</li><li>Documentation</li></ul></div>
       </section>
+
+      <div class="works-page home-works" id="works">
+        <section class="works-hero section" aria-labelledby="works-title">
+          <div class="works-profile">
+            <h2 id="works-title" class="works-heading">My selected works</h2>
+            <p class="works-intro">Discover my remarkable impressive projects with innovative ideas. See for yourself exactly why I stand out different.</p>
+            <div class="works-controls" aria-label="Filter works by type">
+              <div class="works-tabs" role="tablist" aria-label="Work type">
+              <button id="works-tab-case-study" type="button" class="works-tab is-active" role="tab" aria-selected="true" aria-controls="works-collection" data-filter="case-study">Case study</button>
+              <button id="works-tab-template" type="button" class="works-tab" role="tab" aria-selected="false" aria-controls="works-collection" tabindex="-1" data-filter="template">Template</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="works-collection" class="works-collection section" role="tabpanel" aria-labelledby="works-tab-case-study">
+          <h2 id="works-grid-title" class="visually-hidden">Selected works</h2>
+          <div class="works-sort-bar">
+            <select id="works-date-sort" aria-label="Sort by date" aria-describedby="works-sort-note">
+              <option value="oldest">Oldest first</option>
+              <option value="newest">Newest first</option>
+            </select>
+            <span id="works-sort-note" class="visually-hidden">Projects without a published year stay at the end.</span>
+          </div>
+          <div class="works-grid">
+            <article class="works-card" data-work-category="case-study" data-work-start-year="2022" data-work-end-year="2024">
+              <a class="works-card-media" href="case-mehrabani.html" aria-label="Read the Mehrabani case study"><img src="assets/mehrabani-live-desktop.png" alt="Mehrabani charity platform" loading="eager" /></a>
+              <div class="works-card-body"><h2><a href="case-mehrabani.html">Mehrabani</a></h2><p class="works-card-caption">Case study · 2022–2024</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study" data-work-start-year="2023" data-work-end-year="2025">
+              <a class="works-card-media" href="case-novin-parva.html" aria-label="Read the NovinParva Office Automation case study"><img src="assets/novinparva-workflow-screen.png" alt="NovinParva office automation workflow" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-novin-parva.html">NovinParva Office Automation</a></h2><p class="works-card-caption">Case study · 2023–2025</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study" data-work-start-year="2024" data-work-end-year="2025">
+              <a class="works-card-media" href="case-novin-parva-cms.html" aria-label="Read the NovinParva CMS case study"><img src="assets/novinparva-cms-content-management.png" alt="NovinParva content management system" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-novin-parva-cms.html">NovinParva CMS</a></h2><p class="works-card-caption">Case study · 2024–2025</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study" data-work-start-year="2025" data-work-end-year="2025">
+              <a class="works-card-media" href="case-mokaab-gold.html" aria-label="Read the Mokaab Gold case study"><img src="assets/mokaab-gold-display-mockup.jpg" alt="Mokaab Gold sign-in experience on a large display, with a green safe and gold coins" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-mokaab-gold.html">Mokaab Gold</a></h2><p class="works-card-caption">Case study · 2025</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study" data-work-start-year="2025" data-work-end-year="present">
+              <a class="works-card-media" href="case-soora.html" aria-label="Read the Soora case study"><img src="assets/soora-three-iphone-mockup.jpg" alt="Three Soora astrology app screens displayed on dark iPhone mockups" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-soora.html">Soora</a></h2><p class="works-card-caption">Case study · 2025–PRESENT</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study">
+              <a class="works-card-media" href="case-hesabdar.html" aria-label="Read the Hesabdar case study"><img src="assets/hesabdar-multi-device-mockup.jpg" alt="Hesabdar accounting product displayed on a laptop, tablet, and phone" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-hesabdar.html">Hesabdar</a></h2><p class="works-card-caption">Case study · 2-MONTH PROJECT</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study">
+              <a class="works-card-media" href="case-diet-app.html" aria-label="Read the Diet App research case study"><img src="assets/diet-hero-web.png" alt="Diet App research overview" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="case-diet-app.html">Diet App Research</a></h2><p class="works-card-caption">Case study · 2-MONTH PROJECT</p></div>
+            </article>
+
+            <article class="works-card" data-work-category="template">
+              <a class="works-card-media" href="https://glamorous-tone-927332.framer.app/" target="_blank" rel="noreferrer" aria-label="View the Zestia Framer template"><img src="assets/framer-zestia-hero.png" alt="Zestia Framer template" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="https://glamorous-tone-927332.framer.app/" target="_blank" rel="noreferrer">Zestia</a></h2><p class="works-card-caption">Template · FRAMER · 01</p></div>
+            </article>
+            <article class="works-card" data-work-category="template">
+              <a class="works-card-media" href="https://magical-parsnip-998296.framer.app/" target="_blank" rel="noreferrer" aria-label="View the Ochre Framer template"><img src="assets/framer-ochre-hero.png" alt="Ochre Framer template" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="https://magical-parsnip-998296.framer.app/" target="_blank" rel="noreferrer">Ochre</a></h2><p class="works-card-caption">Template · FRAMER · 02</p></div>
+            </article>
+            <article class="works-card" data-work-category="template">
+              <a class="works-card-media" href="https://bentoora.framer.ai/" target="_blank" rel="noreferrer" aria-label="View the Bentoora Framer template"><img src="assets/framer-bentoora-hero.png" alt="Bentoora Framer template" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="https://bentoora.framer.ai/" target="_blank" rel="noreferrer">Bentoora</a></h2><p class="works-card-caption">Template · FRAMER · 03</p></div>
+            </article>
+
+            <article class="works-card" data-work-category="case-study">
+              <a class="works-card-media" href="visual-writingchex.html" aria-label="View the WritingChex case study"><img src="assets/writingchex-macbook-angle.jpg" alt="WritingChex learning-flow page displayed on an angled MacBook" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="visual-writingchex.html">WritingChex</a></h2><p class="works-card-caption">Case study · FIGMA · 01</p></div>
+            </article>
+            <article class="works-card" data-work-category="case-study">
+              <a class="works-card-media" href="https://mehrabani.ir/mehrabani/kindness" target="_blank" rel="noreferrer" aria-label="Visit the Mehrabani landing page"><img src="assets/mehrabani-live-desktop.png" alt="Mehrabani support-program landing page" loading="lazy" /></a>
+              <div class="works-card-body"><h2><a href="https://mehrabani.ir/mehrabani/kindness" target="_blank" rel="noreferrer">Mehrabani Landing Page</a></h2><p class="works-card-caption">Case study · PRODUCT · 01</p></div>
+            </article>
+            <article class="works-card works-card-empty" data-work-category="case-study" aria-hidden="true"></article>
+          </div>
+        </section>
+      </div>
 
       <section class="experience-section section" id="experience" aria-labelledby="experience-title">
         <div class="experience-heading"><p class="section-index">EXPERIENCE</p><div><h2 id="experience-title">A timeline of product, research, and visual work.</h2></div></div>
