@@ -76,7 +76,9 @@
     "Send me an email or reach out through the contact page with a short note about your product and what you need. I’ll get back to you to talk it through.": "یک ایمیل بفرستید یا از طریق صفحه‌ی تماس، توضیح کوتاهی درباره‌ی محصول و نیازتان بنویسید. با شما تماس می‌گیرم تا درباره‌اش صحبت کنیم.",
   };
   const originals = new WeakMap();
-  const getLang = () => { const q = new URLSearchParams(location.search).get("lang"); if (q === "fa" || q === "en") { try { localStorage.setItem(LANG_KEY, q); } catch {} return q; } try { return localStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
+  // The choice lasts for this visit only; every new visit opens in English.
+  try { localStorage.removeItem(LANG_KEY); } catch {}
+  const getLang = () => { const q = new URLSearchParams(location.search).get("lang"); if (q === "fa" || q === "en") { try { sessionStorage.setItem(LANG_KEY, q); } catch {} return q; } try { return sessionStorage.getItem(LANG_KEY) === "fa" ? "fa" : "en"; } catch { return "en"; } };
 
   // Full-site Persian strings live in fa.js (window.SITE_FA); merge them in.
   Object.assign(faDict, window.SITE_FA || {});
@@ -138,7 +140,7 @@
     wrap.addEventListener("click", (event) => {
       const btn = event.target.closest("button[data-lang]");
       if (!btn) return;
-      try { localStorage.setItem(LANG_KEY, btn.dataset.lang); } catch {}
+      try { sessionStorage.setItem(LANG_KEY, btn.dataset.lang); } catch {}
       applyLang(btn.dataset.lang);
     });
     return wrap;
