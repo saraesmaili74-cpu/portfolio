@@ -1,5 +1,6 @@
 /* Persian (FA) strings for the whole site, merged into site.js translations. */
 window.SITE_FA = {
+ "Close": "بستن",
  "Visual concepts": "کانسپت‌های بصری",
  "Visual concept · Motion UI": "کانسپت بصری · رابط کاربری متحرک",
  "404 Page": "صفحه‌ی ۴۰۴",

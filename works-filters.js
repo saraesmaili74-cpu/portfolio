@@ -17,7 +17,7 @@
   const syncVisualVideos = () => {
     visualVideos.forEach((video) => {
       const card = video.closest(".works-card");
-      const shouldPlay = card && !card.hidden && !document.hidden && !userPaused.has(video);
+      const shouldPlay = card && !card.hidden && !document.hidden && !userPaused.has(video) && !(lightbox && lightbox.open);
       if (shouldPlay) {
         video.muted = true;
         if (video.preload !== "auto") video.preload = "auto";
@@ -28,11 +28,64 @@
       }
     });
   };
+  // Clicking a visual concept opens it larger in a lightbox.
+  let lightbox = null;
+  const openLightbox = (video) => {
+    const card = video.closest(".works-card");
+    const title = card?.querySelector("h2")?.textContent.trim() || "";
+    if (!lightbox) {
+      lightbox = document.createElement("dialog");
+      lightbox.className = "video-lightbox";
+      lightbox.setAttribute("aria-label", "Visual concept");
+      lightbox.innerHTML = `<div class="video-lightbox-frame">
+        <button type="button" class="video-lightbox-close" aria-label="Close">×</button>
+        <video muted loop playsinline autoplay controls></video>
+        <p class="video-lightbox-title"></p>
+      </div>`;
+      document.body.append(lightbox);
+      const cleanup = () => {
+        if (!document.documentElement.classList.contains("has-video-lightbox")) return; // already done
+        const big = lightbox.querySelector("video");
+        big.pause();
+        big.removeAttribute("src");
+        big.load();
+        document.documentElement.classList.remove("has-video-lightbox");
+        syncVisualVideos();
+        lightbox.returnFocus?.focus();
+      };
+      const close = () => { if (lightbox.open) lightbox.close(); cleanup(); };
+      lightbox.querySelector(".video-lightbox-close").addEventListener("click", close);
+      // click on the dark backdrop (outside the frame) closes
+      lightbox.addEventListener("click", (event) => { if (event.target === lightbox) close(); });
+      // Esc
+      lightbox.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+      lightbox.addEventListener("close", cleanup);
+    }
+    const big = lightbox.querySelector("video");
+    big.src = video.currentSrc || video.querySelector("source")?.src || "";
+    big.poster = video.poster;
+    big.dataset.shape = card?.dataset.shape || "";
+    const ratio = (Number(video.getAttribute("width")) || 16) / (Number(video.getAttribute("height")) || 9);
+    big.style.setProperty("--ar", String(ratio));
+    lightbox.querySelector(".video-lightbox-title").textContent = title;
+    lightbox.returnFocus = video.closest(".visual-concept-media");
+    visualVideos.forEach((v) => v.pause()); // only the big one plays
+    document.documentElement.classList.add("has-video-lightbox");
+    lightbox.showModal();
+    big.currentTime = video.currentTime || 0;
+    big.play().catch(() => {});
+  };
+
   if (visualVideos.length) {
     visualVideos.forEach((video) => {
-      video.addEventListener("click", () => {
-        if (video.paused) { userPaused.delete(video); syncVisualVideos(); }
-        else { userPaused.add(video); video.pause(); }
+      const media = video.closest(".visual-concept-media");
+      const title = video.closest(".works-card")?.querySelector("h2")?.textContent.trim() || "visual concept";
+      media.setAttribute("role", "button");
+      media.setAttribute("tabindex", "0");
+      media.setAttribute("aria-label", `Open ${title} larger`);
+      media.addEventListener("click", () => openLightbox(video));
+      media.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openLightbox(video); }
       });
     });
     document.addEventListener("visibilitychange", syncVisualVideos);
