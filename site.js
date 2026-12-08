@@ -6,10 +6,10 @@
       <div class="footer-cta-bubble" aria-hidden="true"><svg viewBox="0 0 80 60"><path d="M18 6h44c9 0 16 7 16 16v10c0 9-7 16-16 16H39L26 57l3-9h-11c-9 0-16-7-16-16V22C2 13 9 6 18 6Z"/><circle cx="27" cy="27" r="4"/><circle cx="40" cy="27" r="4"/><circle cx="53" cy="27" r="4"/></svg></div>
       <h2 id="footer-cta-title">Let’s talk about<br /><em>your project.</em></h2>
       <p><span>Got a project in mind? Let’s create something great.</span> <span>We can transform that idea into real product.</span></p>
-      <div class="footer-cta-action"><div class="footer-cta-buttons"><a class="footer-cta-button" href="contact.html">Get in Touch <span aria-hidden="true">↗</span></a><a class="footer-cta-button footer-cta-button-secondary" href="work.html">View My Works <span aria-hidden="true">↗</span></a></div><span class="footer-cta-note">and make it<br />real together <svg viewBox="0 0 92 48" aria-hidden="true"><path d="M88 43C73 20 56 9 4 10m0 0 10-7M4 10l10 7" /></svg></span></div>
+      <div class="footer-cta-action"><div class="footer-cta-buttons"><a class="footer-cta-button" href="contact.html">Get in Touch <span aria-hidden="true">↗</span></a><a class="footer-cta-button footer-cta-button-secondary" href="index.html#works">View My Works <span aria-hidden="true">↗</span></a></div><span class="footer-cta-note">and make it<br />real together <svg viewBox="0 0 92 48" aria-hidden="true"><path d="M88 43C73 20 56 9 4 10m0 0 10-7M4 10l10 7" /></svg></span></div>
     </section>
     <div class="footer-top">
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="index.html#top">Home</a><a href="work.html">Works</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="index.html#top">Home</a><a href="index.html#works">Works</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></nav>
     </div>
     <div class="footer-bottom"><span>© 2026 Sara Esmaeili</span><span>Iran</span><a href="mailto:${canonicalEmail}">${canonicalEmail}</a></div>`;
 
@@ -59,7 +59,7 @@
     "Newest first": "جدیدترین", "Oldest first": "قدیمی‌ترین",
     "Projects without a published year stay at the end.": "پروژه‌های بدون سال انتشار در انتها نمایش داده می‌شوند.",
     "Discover my remarkable impressive projects with innovative ideas. See for yourself exactly why I stand out different.": "پروژه‌هایم را که بر پایه‌ی ایده‌های نوآورانه شکل گرفته‌اند ببینید و خودتان قضاوت کنید که چه چیزی کارم را متمایز می‌کند.",
-    "← Back to case studies": "→ بازگشت به کیس‌استادی‌ها", "Back to case studies": "بازگشت به کیس‌استادی‌ها",
+    "← Back to projects": "→ بازگشت به کیس‌استادی‌ها", "Back to projects": "بازگشت به کیس‌استادی‌ها",
     "FAQ": "پرسش‌ها",
     "FAQs": "پرسش‌های متداول",
     "What kind of work do you do?": "چه کارهایی انجام می‌دهید؟",
@@ -173,7 +173,9 @@
   if (primaryNav) {
     const isContact = document.body.classList.contains("contact-page-page");
     const isHome = document.body.classList.contains("home") && !isContact;
-    primaryNav.innerHTML = `<a href="${isHome ? "#top" : "index.html#top"}"${isHome ? ' aria-current="page"' : ""}>Home</a><a href="${isHome ? "#works" : "index.html#works"}">Works</a><a href="contact.html"${isContact ? ' aria-current="page"' : ""}>Contact</a>`;
+    const navHref = (hash) => (isHome ? hash : `index.html${hash}`);
+    primaryNav.innerHTML = [["#top", "Home"], ["#works", "Works"], ["#about", "About"], ["#experience", "Experience"], ["#faq", "FAQ"]]
+      .map(([hash, label]) => `<a href="${navHref(hash)}"${hash === "#top" && isHome ? ' aria-current="page"' : ""}>${label}</a>`).join("");
   }
 
   // Language switch sits right next to the designer's name (wordmark).

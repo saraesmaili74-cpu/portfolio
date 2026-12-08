@@ -693,5 +693,9 @@ window.SITE_FA = {
  "Local time": "ساعت محلی",
  "Direct": "ارتباط مستقیم",
  "Elsewhere": "شبکه‌های اجتماعی",
- "E-mail": "ایمیل"
+ "E-mail": "ایمیل",
+ "← Back to projects": "→ بازگشت به پروژه‌ها",
+ "Back to projects": "بازگشت به پروژه‌ها",
+ "Experience": "تجربه‌ی کاری",
+ "FAQ": "پرسش‌ها"
 };

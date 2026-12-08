@@ -21,7 +21,7 @@
   el.setAttribute("aria-hidden", "true");
   el.innerHTML = `
     <div class="preloader-sig">
-      <img class="preloader-avatar" src="assets/sara-avatar-v3.webp" alt="" width="256" height="256" />
+      <img class="preloader-avatar" src="assets/sara-avatar-v4.webp" alt="" width="256" height="256" />
       <div class="preloader-pen"><span>${name}</span><i class="preloader-nib"></i></div>
     </div>
     <div class="preloader-role">${role}</div>

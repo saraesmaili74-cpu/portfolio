@@ -6587,3 +6587,6 @@ html[dir="rtl"] .cx-row-value[dir="ltr"] { text-align: right; }
 .contact-card.cx .cx-group-title { justify-self: stretch !important; width: auto !important; max-width: none !important; margin: 0 0 2px !important; }
 .home main > .tools-section.section { padding-block: clamp(36px, 4vw, 52px) !important; }
 .home main > .capabilities-section.section { padding-block: clamp(36px, 4vw, 52px) !important; }
+/* contrast fixes (WCAG AA) */
+.home .hero .hero-actions a.hero-action.hero-action-primary, .home .hero .hero-actions a.hero-action.hero-action-primary * { color: #fff !important; }
+.experience-timeline article > p:not(.timeline-date):not(.timeline-company) { color: #545b6d !important; }
