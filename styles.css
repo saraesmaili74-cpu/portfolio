@@ -6590,3 +6590,9 @@ html[dir="rtl"] .cx-row-value[dir="ltr"] { text-align: right; }
 /* contrast fixes (WCAG AA) */
 .home .hero .hero-actions a.hero-action.hero-action-primary, .home .hero .hero-actions a.hero-action.hero-action-primary * { color: #fff !important; }
 .experience-timeline article > p:not(.timeline-date):not(.timeline-company) { color: #545b6d !important; }
+/* Photo heroes (Soha, Mokaab Gold, Soora, Hesabdar, WritingChex) share the wide hero layout */
+.case-page .case-hero.has-minimal-hero > figure.product-mockup-hero { grid-column: 2 !important; grid-row: 1 / 7 !important; align-self: center !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; overflow: visible !important; }
+.case-page .case-hero.has-minimal-hero > figure.product-mockup-hero > a { display: block; height: auto !important; overflow: visible !important; }
+.case-page .case-hero.has-minimal-hero > figure.product-mockup-hero img { display: block; width: 100% !important; height: auto !important; max-height: calc(100svh - var(--header-h, 64px) - 64px); object-fit: contain !important; border-radius: var(--r-card) !important; }
+.case-page .case-hero.has-minimal-hero > figure.product-mockup-hero figcaption { display: none; }
+@media (max-width: 920px) { .case-page .case-hero.has-minimal-hero > figure.product-mockup-hero { grid-column: 1 !important; grid-row: auto !important; } }
