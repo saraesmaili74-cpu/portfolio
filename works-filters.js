@@ -136,6 +136,42 @@
     if (updateHash && isWorksPage) history.replaceState(null, "", `#${selected}`);
   };
 
+  // "See related projects" on the timeline: show only that role's projects,
+  // with a small bar to go back to everything.
+  const relatedBar = document.createElement("div");
+  relatedBar.className = "works-related-bar";
+  relatedBar.hidden = true;
+  relatedBar.innerHTML = '<span class="works-related-text"><span>Related to</span> <b></b></span><button type="button" class="works-related-clear">Show all projects</button>';
+  if (grid) grid.before(relatedBar);
+  relatedBar.querySelector(".works-related-clear").addEventListener("click", () => {
+    relatedBar.hidden = true;
+    applyFilter("case-study", false);
+  });
+  const cardKey = (card) => card.querySelector(".works-card-media")?.getAttribute("href") || "";
+  const showRelated = (list, label) => {
+    const wanted = list.split(",").map((s) => s.trim()).filter(Boolean);
+    if (!wanted.length) { relatedBar.hidden = true; applyFilter("case-study", false); return; }
+    tabs.forEach((tab) => { tab.classList.remove("is-active"); tab.setAttribute("aria-selected", "false"); tab.tabIndex = tab.dataset.filter === "case-study" ? 0 : -1; });
+    cards.forEach((card) => {
+      card.hidden = card.classList.contains("works-card-empty") || !(wanted.includes(cardKey(card)) || wanted.includes(card.dataset.workCategory));
+    });
+    if (sortBar) sortBar.hidden = true;
+    if (grid) grid.classList.remove("is-visual-concepts");
+    const faLabel = document.documentElement.lang === "fa" && window.SITE_FA && window.SITE_FA[label];
+    relatedBar.querySelector("b").textContent = faLabel || label;
+    relatedBar.hidden = false;
+    syncVisualVideos();
+  };
+  document.querySelectorAll(".timeline-cta[data-related]").forEach((cta) => {
+    cta.addEventListener("click", (event) => {
+      event.preventDefault();
+      showRelated(cta.dataset.related, cta.dataset.relatedLabel || "");
+      document.getElementById("works")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+  });
+  // choosing a tab again ends the related view
+  tabs.forEach((tab) => tab.addEventListener("click", () => { relatedBar.hidden = true; }));
+
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => applyFilter(tab.dataset.filter));
     tab.addEventListener("keydown", (event) => {

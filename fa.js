@@ -679,5 +679,10 @@ window.SITE_FA = {
  "Projects": "پروژه‌ها",
  "View project": "مشاهده‌ی پروژه",
  "Quick Feedback": "بازخورد سریع",
- "Vale Studio Landing Page": "صفحه‌ی فرود استودیو ویل"
+ "Vale Studio Landing Page": "صفحه‌ی فرود استودیو ویل",
+ "See related projects": "دیدن پروژه‌های مرتبط",
+ "Related to": "مرتبط با",
+ "Show all projects": "نمایش همه‌ی پروژه‌ها",
+ "Independent work": "کار مستقل",
+ "Kermani Health Group": "گروه سلامت کرمانی"
 };

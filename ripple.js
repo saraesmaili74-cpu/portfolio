@@ -59,7 +59,7 @@
     float l = texture(st, v - vec2(texel.x, 0.0)).r, r = texture(st, v + vec2(texel.x, 0.0)).r;
     float u = texture(st, v + vec2(0.0, texel.y)).r, d = texture(st, v - vec2(0.0, texel.y)).r;
     vec2 g = vec2(r - l, u - d);
-    vec2 br = vec2(sin(v.y * 8.0 + t * 0.7), cos(v.x * 6.0 - t * 0.55)) * 0.0013 * hov;
+    vec2 br = vec2(sin(v.y * 8.0 + t * 0.7), cos(v.x * 6.0 - t * 0.55)) * 0.0007 * hov;
     vec2 uv = clamp(v + g * k + br, 0.0, 1.0);
     vec3 c = texture(img, uv * uvS + uvO).rgb;
     float sh = clamp(1.0 + (g.x + g.y) * 0.6, 0.94, 1.06);
@@ -180,7 +180,7 @@
         const a = last || next;
         gl.uniform4f(U(sim, "seg"), a[0], a[1], next[0], next[1]);
         const moved = Math.hypot(next[0] - a[0], next[1] - a[1]);
-        gl.uniform1f(U(sim, "amp"), Math.min(0.5, 0.06 + moved * 6));
+        gl.uniform1f(U(sim, "amp"), Math.min(0.22, 0.03 + moved * 3));
         last = next;
       } else {
         gl.uniform1f(U(sim, "amp"), 0);
@@ -197,7 +197,7 @@
     gl.uniform2f(U(draw, "texel"), 1 / SIM_W, 1 / SIM_H);
     gl.uniform2f(U(draw, "uvS"), fit.s[0], fit.s[1]);
     gl.uniform2f(U(draw, "uvO"), fit.o[0], fit.o[1]);
-    gl.uniform1f(U(draw, "k"), 0.9);
+    gl.uniform1f(U(draw, "k"), 0.45);
     gl.uniform1f(U(draw, "hov"), hover);
     gl.uniform1f(U(draw, "t"), now / 1000);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
