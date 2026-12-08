@@ -795,6 +795,47 @@
   syncHeaderHeight();
   window.addEventListener("resize", syncHeaderHeight);
 
+  // Contact: copy-to-clipboard buttons with a short "Copied" confirmation.
+  const isFa = () => document.documentElement.lang === "fa";
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const area = document.createElement("textarea");
+    area.value = text; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.append(area); area.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {}
+    area.remove(); return ok;
+  };
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    const label = button.querySelector(".cx-copy-label");
+    const originalAria = button.getAttribute("aria-label");
+    button.addEventListener("click", async () => {
+      if (!(await copyText(button.dataset.copy))) return;
+      const done = isFa() ? "کپی شد" : "Copied";
+      button.classList.add("is-copied");
+      const before = label ? label.textContent : null;
+      if (label) label.textContent = done;
+      if (originalAria) button.setAttribute("aria-label", done);
+      clearTimeout(button._copyTimer);
+      button._copyTimer = setTimeout(() => {
+        button.classList.remove("is-copied");
+        if (label) label.textContent = before;
+        if (originalAria) button.setAttribute("aria-label", originalAria);
+      }, 1600);
+    });
+  });
+  // Contact: the designer's local time, so collaborators know when she is around.
+  document.querySelectorAll("[data-local-time]").forEach((el) => {
+    const tick = () => {
+      try {
+        el.textContent = new Intl.DateTimeFormat(isFa() ? "fa-IR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: el.dataset.localTime }).format(new Date());
+      } catch { el.textContent = ""; }
+    };
+    tick();
+    setTimeout(tick, 0); // after the language is applied
+    setInterval(tick, 30000);
+    new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  });
+
   // Entrance animations live in reveal.js.
 
   const backToTop = document.createElement("button");

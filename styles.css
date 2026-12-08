@@ -6511,3 +6511,79 @@ html[dir="rtl"] .faq-item.is-open { box-shadow: inset -3px 0 0 var(--accent); }
 .contact-card .contact-links a:hover .contact-link-icon { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
 .footer-cta-button:not(.footer-cta-button-secondary):hover { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
 .home .tools-list li:hover { border-color: var(--accent) !important; }
+
+/* Sections whose children cast shadows must not clip them */
+.case-page .case-study > .case-card,
+.case-page .case-study > :is(.project-facts, .evidence-strip, .research-block, .challenge-grid, .solution-block, .learning-block) { overflow: visible !important; }
+
+/* Home: more air, at least 100px between sections */
+:root { --space-section: clamp(72px, 8vw, 112px); }
+
+/* Tools band: room above and below the heading */
+.home .tools-section { padding-block: clamp(36px, 4vw, 52px) !important; }
+.home .tools-heading h2 { margin: 0; line-height: 1.08; }
+
+/* Avatar: whole upper body in the circle, no status dot */
+.hero-avatar { width: clamp(84px, 8vw, 108px); background: #d9cbbe; }
+.hero-avatar img { object-fit: cover; object-position: center bottom; }
+.hero-avatar-status { display: none !important; }
+
+/* =====================================================================
+   Contact (cx): intent + primary action on one side, grouped channels
+   on the other
+   ===================================================================== */
+.contact-card.cx { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr) !important; gap: clamp(32px, 5vw, 72px) !important; align-items: start; padding: clamp(28px, 5vw, 64px) !important; }
+.cx-intro { display: grid; justify-items: start; gap: 0; }
+.cx-status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 7px 14px 7px 12px; border: 1px solid #5546ff40; border-radius: 999px; background: var(--accent-tint); color: var(--accent-strong); font-size: 13px; font-weight: 600; }
+.cx-status-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.cx-status-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: 0; animation: avatar-ping 2.4s cubic-bezier(.22, 1, .36, 1) infinite; }
+.cx h1 { margin: 0; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; letter-spacing: -.055em; }
+html[lang="fa"] .cx h1 { letter-spacing: 0; line-height: 1.25; }
+.cx-lede { max-width: 40ch; margin: 18px 0 0; color: #5b6070; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.55; }
+.cx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cx-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); border-radius: var(--r-ui); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 var(--ink); transition: translate .15s ease, box-shadow .15s ease, background .2s ease, color .2s ease; }
+.cx-button:active { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
+.cx-button-primary { background: var(--accent); color: #fff; }
+.cx-button-primary:hover { background: var(--accent-strong); }
+.cx-button-secondary { background: #fffaf7; color: var(--ink); }
+.cx-button-secondary:hover { background: var(--accent-tint); }
+.cx-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid #20263718; list-style: none; color: #5b6070; font-size: 14px; }
+.cx-meta li { display: inline-flex; align-items: center; gap: 8px; }
+.cx-meta svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cx-meta b { color: var(--ink); font-weight: 600; }
+
+.cx-channels { display: grid; gap: 28px; }
+.cx-group { display: grid; gap: 10px; }
+.cx-group-title { margin: 0 0 2px; color: #6b6f7d; font-size: 11px !important; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4 !important; }
+html[lang="fa"] .cx-group-title { letter-spacing: 0; font-size: 13px !important; }
+.cx-row { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid #20263726; border-radius: var(--r-ui); background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.cx-row:hover { border-color: var(--accent); box-shadow: 0 8px 22px #5546ff1a; }
+.cx-row-link { display: flex; flex: 1; min-width: 0; align-items: center; gap: 14px; padding: 4px; color: var(--ink); text-decoration: none; }
+.cx-icon { display: grid; flex: none; width: 42px; height: 42px; place-items: center; border-radius: 10px; background: var(--accent-tint); color: var(--accent); }
+.cx-icon svg, .cx-copy svg, .cx-socials svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cx-row-text { display: grid; min-width: 0; gap: 2px; }
+.cx-row-label { color: #6b6f7d; font-size: 12px; }
+.cx-row-value { overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+html[dir="rtl"] .cx-row-value[dir="ltr"] { text-align: right; }
+.cx-copy { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #6b6f7d; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.cx-copy:hover { background: var(--accent-tint); color: var(--accent); }
+.cx-copy.is-copied { background: var(--accent); color: #fff; }
+.cx-socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cx-socials a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 12px; border: 1px solid #20263726; border-radius: var(--r-ui); background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .2s ease, background .2s ease, color .2s ease; }
+.cx-socials a:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+.cx :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .contact-card.cx { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 420px) {
+  .cx-socials { grid-template-columns: minmax(0, 1fr); }
+  .cx-actions .cx-button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .cx-status-dot::after { animation: none; } }
+.contact-card.cx, .contact-card.cx :is(h1, h2, p, .cx-lede, .cx-group-title, .cx-row-text, .cx-row-label, .cx-row-value, .cx-intro) { text-align: start !important; }
+.contact-card.cx .cx-intro { justify-items: start !important; align-items: start; }
+.contact-card.cx h1, .contact-card.cx .cx-lede { margin-inline: 0 !important; }
+.contact-card.cx .cx-group, .contact-card.cx .cx-channels { justify-items: stretch !important; text-align: start !important; }
+.contact-card.cx .cx-group-title { justify-self: stretch !important; width: auto !important; max-width: none !important; margin: 0 0 2px !important; }
+.home main > .tools-section.section { padding-block: clamp(36px, 4vw, 52px) !important; }
+.home main > .capabilities-section.section { padding-block: clamp(36px, 4vw, 52px) !important; }
