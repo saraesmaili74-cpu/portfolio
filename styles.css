@@ -6233,3 +6233,18 @@ html.has-video-lightbox { overflow: hidden; }
 @keyframes vlb-rise { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .video-lightbox[open], .video-lightbox-frame { animation: none; } }
 .video-lightbox .video-lightbox-title { color: #f5f5f7; }
+
+/* Tighter gap between the home works section and the timeline below */
+.home-works .works-collection { padding-bottom: clamp(16px, 2vw, 32px) !important; }
+.home .experience-section { padding-top: clamp(40px, 4.5vw, 64px) !important; }
+
+/* ---------- Entrance animations (reveal.js) ---------- */
+:root { --rv-ease: cubic-bezier(.22, 1, .36, 1); --rv-spring: cubic-bezier(.34, 1.56, .64, 1); }
+.rv { transition: opacity .9s var(--rv-ease), translate .9s var(--rv-ease), scale .9s var(--rv-ease), rotate .9s var(--rv-ease), filter .9s var(--rv-ease); transition-delay: var(--rv-delay, 0ms); }
+.rv-rise:not(.rv-in) { opacity: 0; translate: 0 60px; }
+.rv-soft:not(.rv-in) { opacity: 0; translate: 0 30px; }
+.rv-pop { transition-timing-function: var(--rv-spring), var(--rv-spring), var(--rv-spring), var(--rv-spring), ease; transition-duration: .55s, .85s, .85s, .85s, .6s; }
+.rv-pop:not(.rv-in) { opacity: 0; translate: 0 30px; scale: .4; rotate: var(--rv-rot, 16deg); }
+.rv-words .rv-word { display: inline-block; transition: opacity .8s var(--rv-ease), translate .9s var(--rv-ease), rotate .9s var(--rv-ease), filter .8s var(--rv-ease); }
+.rv-words:not(.rv-in) .rv-word { opacity: .001; translate: 0 50px; rotate: 6deg; filter: blur(10px); }
+html[dir="rtl"] .rv-words:not(.rv-in) .rv-word { rotate: -6deg; }

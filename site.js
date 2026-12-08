@@ -774,57 +774,7 @@
     scheduleTimelineUpdate();
   }
 
-  // Reveal meaningful page layers as they enter the viewport. The class is
-  // removed after the entrance settles so existing hover transforms remain
-  // available on cards and interactive elements.
-  const revealSelector = [
-    "main > section",
-    "main > section > .section-heading",
-    "main > section > .works-profile",
-    "main > section > .works-collection",
-    "main > section > .about-feature-card",
-    "main > section > .tools-list",
-    "main > section > .capabilities-content",
-    "main > section > .experience-heading",
-    "main > section > .experience-timeline",
-    "main > section > .contact-card",
-    "main .case-study > .case-intro",
-    "main .case-study > section",
-    "main .works-card",
-    "main .template-card",
-    "main .visual-archive-card",
-    "main .showcase-card",
-    "main figure",
-    ".site-footer > .footer-cta",
-    ".site-footer > .footer-top",
-    ".site-footer > .footer-bottom"
-  ].join(",");
-  const revealTargets = Array.from(document.querySelectorAll(revealSelector));
-  if (revealTargets.length) {
-    const reveal = (element, index) => {
-      const delay = Math.min(index % 6, 5) * 70;
-      element.style.setProperty("--reveal-delay", `${delay}ms`);
-      element.classList.add("reveal-on-scroll");
-      requestAnimationFrame(() => element.classList.add("is-revealed"));
-      window.setTimeout(() => {
-        element.classList.remove("reveal-on-scroll", "is-revealed");
-        element.style.removeProperty("--reveal-delay");
-      }, 980 + delay);
-    };
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      revealTargets.forEach((element) => element.classList.add("is-revealed"));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const index = revealTargets.indexOf(entry.target);
-          reveal(entry.target, index < 0 ? 0 : index);
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
-      revealTargets.forEach((element) => revealObserver.observe(element));
-    }
-  }
+  // Entrance animations live in reveal.js.
 
   const backToTop = document.createElement("button");
   backToTop.type = "button";
