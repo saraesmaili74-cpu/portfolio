@@ -20,7 +20,7 @@
     ["main h1, main h2, .footer-cta h2", "words"],
     [".works-card, .faq-item, .experience-timeline > li, .showcase-card, .archive-card, .contact-card, .contact-links a, main figure, .case-hero-media, .about-portrait, .process-figure", "rise"],
     ["main p, .section-index, .hero-actions, .works-controls, .works-sort-bar, .footer-cta > p, .footer-cta-action, main h3, main h4, main li:not(.experience-timeline > li)", "soft"],
-    [".tools-list > li, .capability-tags > li, .tag-list > li, .footer-spin-badge, .footer-cta-bubble, .case-hero-statement > span", "pop"],
+    [".hero-avatar, .tools-list > li, .capability-tags > li, .tag-list > li, .footer-spin-badge, .footer-cta-bubble, .case-hero-statement > span", "pop"],
   ];
 
   const claimed = new Set();
@@ -124,7 +124,12 @@
   };
 
   const states = new Map();
+  // Hold everything while the preloader covers the page; it fires
+  // `preloader:done` as it lifts, and whatever is on screen then plays.
+  const isCovered = () => document.documentElement.classList.contains("is-preloading");
+  window.addEventListener("preloader:done", () => schedule());
   const play = (target) => {
+    if (isCovered()) return;
     const state = states.get(target);
     if (!state || state.played) return;
     state.played = true;

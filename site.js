@@ -774,6 +774,27 @@
     scheduleTimelineUpdate();
   }
 
+  // Case studies: each section reads as a home-style card. The intro, its
+  // facts and its numbers are joined into one card (classes only, so the
+  // existing direct-child styles keep working).
+  const caseStudyEl = document.querySelector(".case-page .case-study");
+  if (caseStudyEl && !caseStudyEl.querySelector(":scope > .case-card")) {
+    const sections = Array.from(caseStudyEl.children).filter((child) => !child.matches(".case-toc, aside"));
+    const intro = sections.filter((child) => child.matches(".case-intro, .project-facts, .evidence-strip"));
+    intro.forEach((child, index) => {
+      child.classList.add("case-card");
+      if (intro.length > 1) child.classList.add(index === 0 ? "case-card-start" : index === intro.length - 1 ? "case-card-end" : "case-card-mid");
+    });
+    sections.filter((child) => !intro.includes(child)).forEach((child) => child.classList.add("case-card"));
+  }
+  // The case hero fills the screen below the sticky header.
+  const syncHeaderHeight = () => {
+    const h = document.querySelector(".site-header")?.offsetHeight || 64;
+    document.documentElement.style.setProperty("--header-h", `${h}px`);
+  };
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+
   // Entrance animations live in reveal.js.
 
   const backToTop = document.createElement("button");
@@ -785,7 +806,9 @@
   document.body.append(backToTop);
 
   const updateVisibility = () => {
-    backToTop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 1.15);
+    // On case studies the arrow shows as soon as the reader heads down the page.
+    const threshold = document.body.classList.contains("case-page") ? window.innerHeight * 0.5 : window.innerHeight * 1.15;
+    backToTop.classList.toggle("is-visible", window.scrollY > threshold);
   };
 
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
