@@ -684,5 +684,7 @@ window.SITE_FA = {
  "Related to": "مرتبط با",
  "Show all projects": "نمایش همه‌ی پروژه‌ها",
  "Independent work": "کار مستقل",
- "Kermani Health Group": "گروه سلامت کرمانی"
+ "Kermani Health Group": "گروه سلامت کرمانی",
+ "Phone": "تلفن",
+ "+98 939 087 1277": "+۹۸ ۹۳۹ ۰۸۷ ۱۲۷۷"
 };

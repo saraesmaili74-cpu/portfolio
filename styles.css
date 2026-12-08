@@ -6456,3 +6456,58 @@ html[dir="rtl"] .timeline-cta:hover span { translate: -3px 0; }
 .works-related-clear { padding: 7px 12px; border: 1px solid var(--accent); border-radius: var(--r-ui); background: transparent; color: var(--accent); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .works-related-clear:hover { background: var(--accent); color: #fff; }
 .case-page .case-study > :is(.project-facts, .evidence-strip, .case-intro) { background: transparent !important; box-shadow: none !important; }
+
+/* =====================================================================
+   Case study content: related things sit close, unrelated things apart
+   ===================================================================== */
+/* a section's own heading + intro text, then its diagram: one group */
+.case-page .case-study .research-heading { margin-bottom: 28px !important; }
+.case-page .case-study .research-steps { margin-top: 28px !important; margin-bottom: 0 !important; }
+/* each design stage (user flows, IA, UI design...) is its own block */
+.case-page .case-study .research-evidence { padding-top: 88px !important; }
+.case-page .case-study .research-evidence > .process-stage { margin-top: 0 !important; padding-top: 0 !important; }
+.case-page .case-study .research-evidence > .process-stage + .process-stage { margin-top: 96px !important; }
+/* inside a stage: its title and text, then its images, close together */
+.case-page .stage-heading { margin-bottom: 24px !important; }
+.case-page .case-study .process-stage .process-figure + .process-figure,
+.case-page .case-study .feature-gallery { gap: 20px !important; }
+.case-page .case-study .process-stage > .process-figure + .process-figure { margin-top: 20px !important; }
+/* outcome text: a little air between paragraphs that say different things */
+.case-page .case-study .solution-content > p + p.ownership-note { margin-top: 24px !important; }
+
+/* Case study images: no frame and no background, just the picture */
+.case-page main figure,
+.case-page main figure > a,
+.case-page .case-hero > figure.product-mockup-hero,
+.case-page .case-hero > figure.product-mockup-hero > a {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+}
+.case-page .case-hero > figure.product-mockup-hero::before { display: none !important; }
+.case-page .case-hero > figure.product-mockup-hero .product-browserbar { display: none !important; }
+.case-page .case-hero > figure.product-mockup-hero > a > img,
+.case-page .case-hero > figure.product-mockup-hero > img { object-fit: contain !important; object-position: center !important; }
+.case-page .case-study figure.process-figure img { border: 1px solid #2026371f; border-radius: var(--r-ui) !important; background: none !important; }
+.case-page .case-study figure.process-figure figcaption { padding: 10px 2px 0 !important; }
+
+/* =====================================================================
+   More of the accent blue
+   ===================================================================== */
+.hero-action-primary { background: var(--accent) !important; border-color: var(--ink) !important; color: #fff !important; }
+.hero-action-primary:hover { background: var(--accent-strong) !important; }
+.works-tab.is-active { background: var(--accent) !important; color: #fff !important; }
+.lang-switch button[aria-pressed="true"] { background: var(--accent) !important; color: #fff !important; }
+.timeline-date { color: var(--accent) !important; }
+.experience-timeline::before, .experience-timeline .timeline-progress { background-color: var(--accent) !important; }
+.faq-item.is-open { box-shadow: inset 3px 0 0 var(--accent); }
+html[dir="rtl"] .faq-item.is-open { box-shadow: inset -3px 0 0 var(--accent); }
+.faq-item.is-open .faq-question { color: var(--accent); }
+.case-page .case-back, .case-back { color: var(--accent) !important; }
+.case-page .case-hero-statement > span { border-color: #5546ff40 !important; background: var(--accent-tint) !important; color: var(--accent-strong) !important; }
+.case-toc-inner > :first-child, .case-toc-heading { color: var(--accent) !important; }
+.case-toc a span, .case-toc li span { color: var(--accent) !important; }
+.case-page .research-steps li > span:first-child, .case-page .research-steps .step-number { color: var(--accent) !important; }
+.contact-details dd a, .about-contact-links a:hover { color: var(--accent) !important; text-decoration-color: #5546ff66 !important; }
+.contact-card .contact-links a:hover { border-color: var(--accent) !important; }
+.contact-card .contact-links a:hover .contact-link-icon { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.footer-cta-button:not(.footer-cta-button-secondary):hover { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+.home .tools-list li:hover { border-color: var(--accent) !important; }

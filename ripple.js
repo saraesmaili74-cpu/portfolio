@@ -17,8 +17,6 @@
     ".about-feature-media img",
     ".showcase-mockup img",
     ".visual-card img",
-    ".case-page main figure img",
-    ".case-page .case-hero img",
   ].join(",");
   const SIM_W = 300, SIM_H = 188;
 
@@ -61,9 +59,9 @@
     vec2 g = vec2(r - l, u - d);
     vec2 br = vec2(sin(v.y * 8.0 + t * 0.7), cos(v.x * 6.0 - t * 0.55)) * 0.0007 * hov;
     vec2 uv = clamp(v + g * k + br, 0.0, 1.0);
-    vec3 c = texture(img, uv * uvS + uvO).rgb;
+    vec4 px = texture(img, uv * uvS + uvO); vec3 c = px.rgb;
     float sh = clamp(1.0 + (g.x + g.y) * 0.6, 0.94, 1.06);
-    o = vec4(c * sh, 1.0);
+    o = vec4(c * sh, px.a);
   }`;
   const prog = (fs) => {
     const p = gl.createProgram();
