@@ -6352,3 +6352,46 @@ body.case-page { overflow-x: clip; }
    ===================================================================== */
 .home .experience-section { padding-top: clamp(16px, 2vw, 32px) !important; }
 .home .experience-heading { margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* =====================================================================
+   Minimal hero mockups (Mehrabani, Diet App, NovinParva, NovinParva CMS):
+   text on the left, a larger floating mockup on the right, both centred
+   in the full-screen hero.
+   ===================================================================== */
+.case-page .case-hero.has-minimal-hero {
+  padding-inline: max(32px, calc((100vw - 1320px) / 2)) !important;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr) !important;
+  align-content: center;
+  column-gap: clamp(24px, 3.5vw, 56px) !important;
+}
+.case-page .case-hero.has-minimal-hero h1 { font-size: clamp(40px, 4.4vw, 62px); }
+.case-page .case-hero.has-minimal-hero .case-hero-summary { max-width: 44ch; }
+.case-page .case-hero > figure.hero-minimal {
+  grid-column: 2;
+  grid-row: 1 / 7;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.case-page .case-hero > figure.hero-minimal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-h, 64px) - 64px);
+  object-fit: contain;
+}
+@media (max-width: 920px) {
+  .case-page .case-hero.has-minimal-hero { grid-template-columns: minmax(0, 1fr) !important; }
+  .case-page .case-hero > figure.hero-minimal { grid-column: 1; grid-row: auto; order: 4; }
+}
+
+/* Works cards: hover label follows the "Projects" naming */
+.works-page .works-card[data-work-category="case-study"] .works-card-media::after { content: "View project"; }
+html[lang="fa"] .works-page .works-card[data-work-category="case-study"] .works-card-media::after { content: "مشاهده‌ی پروژه"; }
+html[lang="fa"] .works-page .works-card[data-work-category="template"] .works-card-media::after { content: "مشاهده‌ی قالب"; }
+.case-page .case-hero.has-minimal-hero .case-back { grid-column: 1 !important; }

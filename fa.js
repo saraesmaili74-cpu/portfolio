@@ -667,5 +667,17 @@ window.SITE_FA = {
  "Works": "نمونه‌کارها",
  "Resume moved": "رزومه منتقل شد",
  "Visual Archive": "آرشیو بصری",
- "Soha": "سها"
+ "Soha": "سها",
+ "Project · 2022–2024": "پروژه · ۲۰۲۲–۲۰۲۴",
+ "Project · 2023–2025": "پروژه · ۲۰۲۳–۲۰۲۵",
+ "Project · 2024–2025": "پروژه · ۲۰۲۴–۲۰۲۵",
+ "Project · 2025": "پروژه · ۲۰۲۵",
+ "Project · 2025–PRESENT": "پروژه · ۲۰۲۵–اکنون",
+ "Project · 2-MONTH PROJECT": "پروژه · پروژه‌ی دوماهه",
+ "Project · FIGMA · 01": "پروژه · فیگما · ۰۱",
+ "Project · PRODUCT · 01": "پروژه · محصول · ۰۱",
+ "Projects": "پروژه‌ها",
+ "View project": "مشاهده‌ی پروژه",
+ "Quick Feedback": "بازخورد سریع",
+ "Vale Studio Landing Page": "صفحه‌ی فرود استودیو ویل"
 };

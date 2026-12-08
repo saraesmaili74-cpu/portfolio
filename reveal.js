@@ -17,7 +17,7 @@
 
   const GROUPS = [
     // [selector, effect]
-    ["main h1, main h2, .footer-cta h2", "words"],
+    ["main h1, main h2:not(.works-card h2):not(.faq-item h2), .footer-cta h2", "words"],
     [".works-card, .faq-item, .experience-timeline > li, .showcase-card, .archive-card, .contact-card, .contact-links a, main figure, .case-hero-media, .about-portrait, .process-figure", "rise"],
     ["main p, .section-index, .hero-actions, .works-controls, .works-sort-bar, .footer-cta > p, .footer-cta-action, main h3, main h4, main li:not(.experience-timeline > li)", "soft"],
     [".hero-avatar, .tools-list > li, .capability-tags > li, .tag-list > li, .footer-spin-badge, .footer-cta-bubble, .case-hero-statement > span", "pop"],
